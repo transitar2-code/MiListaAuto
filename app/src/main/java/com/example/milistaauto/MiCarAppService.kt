@@ -1,0 +1,17 @@
+package com.example.milistaauto
+
+import android.content.Intent
+import androidx.car.app.CarAppService
+import androidx.car.app.Screen
+import androidx.car.app.Session
+import androidx.car.app.validation.HostValidator
+
+class MiCarAppService : CarAppService() {
+
+    // Solo para desarrollo/pruebas. Para publicar en Play Store hay que restringirlo.
+    override fun createHostValidator(): HostValidator = HostValidator.ALLOW_ALL_HOSTS_VALIDATOR
+
+    override fun onCreateSession(): Session = object : Session() {
+        override fun onCreateScreen(intent: Intent): Screen = ListaScreen(carContext)
+    }
+}
